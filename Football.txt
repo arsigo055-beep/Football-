@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b55">
+<title>MY FOOTBALL WORLD</title>
+<style>
+:root{--navy:#102b55;--navy2:#183d70;--gold:#e8c45b;--bg:#f3f6fb;--ink:#17243a;--muted:#718096;--line:#dce4ef;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,#0b1e3c,#1c477e);color:white;padding:22px 16px 18px;border-bottom:4px solid var(--gold)}
+header h1{font-size:21px;margin:0;color:var(--gold);letter-spacing:.4px}header p{margin:8px 0 0;font-size:12px;color:#d9e5f5}
+main{max-width:900px;margin:auto;padding:14px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;box-shadow:0 4px 14px #183d7010}
+h2{font-size:17px;margin:0 0 13px;color:var(--navy)}h3{font-size:14px;margin:14px 0 8px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{background:#edf3fb;border-radius:12px;padding:12px}.stat b{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+nav{display:flex;gap:7px;overflow:auto;padding:5px 0 10px;position:sticky;top:0;background:var(--bg);z-index:3}
+nav button{white-space:nowrap;flex:0 0 auto}
+button{border:0;border-radius:10px;padding:11px 13px;background:var(--navy);color:white;font-family:inherit;font-size:13px;cursor:pointer}
+button.gold{background:var(--gold);color:#182a46;font-weight:bold}button.light{background:#e8eef7;color:var(--navy)}button.danger{background:#a83232}button:disabled{opacity:.45}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;font:14px Tahoma;margin:5px 0 10px;color:var(--ink)}
+label{font-size:12px;color:var(--muted)}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.form .wide{grid-column:1/-1}
+.item{border:1px solid var(--line);border-radius:12px;padding:11px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item small{display:block;color:var(--muted);margin-top:5px}.actions{display:flex;gap:5px;flex-wrap:wrap}.actions button{padding:8px 9px;font-size:11px}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:12px}.empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:center}th{color:var(--navy);background:#edf3fb}
+.notice{background:#fff8df;border:1px solid #f0df9e;padding:10px;border-radius:10px;font-size:12px;line-height:1.8}
+#login{max-width:420px;margin:35px auto}#login h2{text-align:center}#login button{width:100%}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+@media(max-width:520px){.form{grid-template-columns:1fr}.form .wide{grid-column:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><h1>⚽ MY FOOTBALL WORLD</h1><p>مدیریت باشگاه‌ها، بازیکنان، نقل‌وانتقالات و لیگ — نسخه آفلاین</p></header>
+<main>
+<section id="login" class="card">
+<h2>👑 ورود مدیر برنامه</h2>
+<p class="muted" style="text-align:center">برای ورود به پنل مدیریت، رمز ادمین را وارد کن.</p>
+<label>رمز عبور</label><input id="pass" type="password" placeholder="رمز ادمین" autocomplete="current-password">
+<button class="gold" onclick="login()">ورود به پنل ادمین</button>
+<p id="loginError" class="muted" style="color:#a83232;text-align:center"></p>
+</section>
+<section id="app" class="hidden">
+<div class="notice">👑 دسترسی مدیر فعال است. اطلاعات در همین مرورگر و روی همین دستگاه ذخیره می‌شود. برای حفظ اطلاعات، هر از گاهی از بخش پشتیبان‌گیری خروجی بگیر.</div>
+<nav>
+<button onclick="show('home')">خانه</button><button onclick="show('teams')">تیم‌ها</button><button onclick="show('players')">بازیکنان</button><button onclick="show('transfers')">نقل‌وانتقالات</button><button onclick="show('leagues')">لیگ‌ها</button><button onclick="show('matches')">بازی‌ها</button><button onclick="show('backup')">پشتیبان</button><button class="danger" onclick="logout()">خروج</button>
+</nav>
+<section id="home" class="view card">
+<h2>داشبورد مدیریت</h2>
+<div class="grid">
+<div class="stat"><b id="teamCount">0</b><span>باشگاه</span></div>
+<div class="stat"><b id="playerCount">0</b><span>بازیکن</span></div>
+<div class="stat"><b id="leagueCount">0</b><span>لیگ</span></div>
+<div class="stat"><b id="matchCount">0</b><span>مسابقه</span></div>
+</div>
+<h3>شروع سریع</h3><div class="actions"><button onclick="show('teams')">＋ ساخت تیم</button><button onclick="show('players')">＋ افزودن بازیکن</button><button onclick="show('leagues')">＋ ساخت لیگ</button><button onclick="show('matches')">＋ ثبت بازی</button></div>
+</section>
+<section id="teams" class="view card hidden">
+<h2>🏟️ مدیریت تیم‌ها</h2>
+<div class="form"><div><label>نام تیم</label><input id="teamName" placeholder="مثلاً Real Madrid"></div><div><label>کشور</label><input id="teamCountry" placeholder="مثلاً اسپانیا"></div><div class="wide"><button class="gold" onclick="addTeam()">ثبت تیم</button></div></div>
+<div id="teamList"></div>
+</section>
+<section id="players" class="view card hidden">
+<h2>👥 مدیریت بازیکنان</h2>
+<div class="form">
+<div><label>نام بازیکن</label><input id="playerName" placeholder="نام بازیکن"></div>
+<div><label>پست</label><select id="playerPosition"><option>دروازه‌بان</option><option>دفاع</option><option>هافبک</option><option>مهاجم</option></select></div>
+<div><label>ملیت</label><input id="playerNation" placeholder="مثلاً 🇫🇷"></div>
+<div><label>تیم فعلی</label><select id="playerTeam"></select></div>
+<div><label>ارزش بازیکن</label><input id="playerValue" type="number" min="0" placeholder="مثلاً 5000000"></div>
+<div class="wide"><button class="gold" onclick="addPlayer()">ثبت بازیکن</button></div>
+</div><div id="playerList"></div>
+</section>
+<section id="transfers" class="view card hidden">
+<h2>🔄 نقل‌وانتقالات</h2>
+<div class="form">
+<div><label>بازیکن</label><select id="transferPlayer"></select></div>
+<div><label>تیم مقصد</label><select id="transferTeam"></select></div>
+<div><label>مبلغ انتقال</label><input id="transferFee" type="number" min="0" placeholder="مبلغ"></div>
+<div class="wide"><button class="gold" onclick="transfer()">ثبت انتقال</button></div>
+</div><h3>تاریخچه انتقالات</h3><div id="transferList"></div>
+</section>
+<section id="leagues" class="view card hidden">
+<h2>🏆 مدیریت لیگ‌ها</h2>
+<div class="form"><div><label>نام لیگ</label><input id="leagueName" placeholder="مثلاً لیگ قهرمانان"></div><div><label>فصل</label><input id="leagueSeason" placeholder="مثلاً 2026/27"></div><div class="wide"><button class="gold" onclick="addLeague()">ساخت لیگ</button></div></div>
+<div id="leagueList"></div>
+</section>
+<section id="matches" class="view card hidden">
+<h2>⚽ برنامه بازی‌ها و نتایج</h2>
+<div class="form">
+<div><label>لیگ</label><select id="matchLeague"></select></div><div><label>تاریخ</label><input id="matchDate" type="date"></div>
+<div><label>تیم میزبان</label><select id="homeTeam"></select></div><div><label>تیم مهمان</label><select id="awayTeam"></select></div>
+<div><label>گل میزبان</label><input id="homeScore" type="number" min="0" placeholder="خالی = برگزار نشده"></div><div><label>گل مهمان</label><input id="awayScore" type="number" min="0" placeholder="خالی = برگزار نشده"></div>
+<div class="wide"><button class="gold" onclick="addMatch()">ثبت مسابقه</button></div>
+</div><div id="matchList"></div>
+</section>
+<section id="backup" class="view card hidden">
+<h2>💾 پشتیبان‌گیری و بازیابی</h2><p class="muted">برای نگهداری اطلاعات یا انتقال آن به دستگاه دیگر، فایل پشتیبان بگیر.</p>
+<div class="actions"><button class="gold" onclick="exportData()">دانلود فایل پشتیبان</button><button class="light" onclick="document.getElementById('importFile').click()">بازیابی پشتیبان</button><input id="importFile" class="hidden" type="file" accept="application/json" onchange="importData(event)"></div>
+<h3>امنیت</h3><p class="muted">رمز این نسخه برای ورود معمولی است؛ چون برنامه به‌صورت فایل آفلاین اجرا می‌شود، آن را رمزنگاری حرفه‌ای یا قفل سیستمی در نظر نگیر.</p>
+</section>
+</section>
+</main>
+<footer>MY FOOTBALL WORLD • BLUE & GOLD EDITION</footer>
+<script>
+const ADMIN_PASSWORD='AR18';
+const blank=()=>({teams:[],players:[],leagues:[],matches:[],transfers:[]});
+let db;
+try{db=JSON.parse(localStorage.getItem('mfworld_db'))||blank()}catch(e){db=blank()}
+function save(){localStorage.setItem('mfworld_db',JSON.stringify(db));renderAll()}
+function login(){if(document.getElementById('pass').value===ADMIN_PASSWORD){document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('loginError').textContent='';renderAll()}else{document.getElementById('loginError').textContent='رمز اشتباه است.'}}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+function logout(){document.getElementById('app').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('pass').value=''}
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');renderAll()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function opt(arr,placeholder){return `<option value="">${placeholder}</option>`+arr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}
+function teamName(id){return db.teams.find(x=>x.id===id)?.name||'بدون تیم'}
+function addTeam(){let name=teamNameInput(),country=document.getElementById('teamCountry').value.trim();if(!name)return alert('نام تیم را وارد کن.');db.teams.push({id:crypto.randomUUID(),name,country});document.getElementById('teamName').value='';document.getElementById('teamCountry').value='';save()}
+function teamNameInput(){return document.getElementById('teamName').value.trim()}
+function addPlayer(){let name=document.getElementById('playerName').value.trim(),team=document.getElementById('playerTeam').value;if(!name)return alert('نام بازیکن را وارد کن.');db.players.push({id:crypto.randomUUID(),name,position:document.getElementById('playerPosition').value,nation:document.getElementById('playerNation').value.trim(),team,value:Number(document.getElementById('playerValue').value)||0});['playerName','playerNation','playerValue'].forEach(id=>document.getElementById(id).value='');save()}
+function transfer(){let p=db.players.find(x=>x.id===document.getElementById('transferPlayer').value),t=db.teams.find(x=>x.id===document.getElementById('transferTeam').value);if(!p||!t)return alert('بازیکن و تیم مقصد را انتخاب کن.');let from=teamName(p.team),fee=Number(document.getElementById('transferFee').value)||0;db.transfers.unshift({id:crypto.randomUUID(),player:p.name,from,to:t.name,fee,date:new Date().toLocaleDateString('fa-IR')});p.team=t.id;if(fee)p.value=fee;document.getElementById('transferFee').value='';save()}
+function addLeague(){let name=document.getElementById('leagueName').value.trim();if(!name)return alert('نام لیگ را وارد کن.');db.leagues.push({id:crypto.randomUUID(),name,season:document.getElementById('leagueSeason').value.trim()});document.getElementById('leagueName').value='';document.getElementById('leagueSeason').value='';save()}
+function addMatch(){let l=document.getElementById('matchLeague').value,h=document.getElementById('homeTeam').value,a=document.getElementById('awayTeam').value;if(!h||!a||h===a)return alert('دو تیم متفاوت انتخاب کن.');db.matches.push({id:crypto.randomUUID(),league:l,date:document.getElementById('matchDate').value,home:h,away:a,hs:document.getElementById('homeScore').value,as:document.getElementById('awayScore').value});['matchDate','homeScore','awayScore'].forEach(id=>document.getElementById(id).value='');save()}
+function del(type,id){if(!confirm('مطمئنی می‌خواهی این مورد را حذف کنی؟'))return;db[type]=db[type].filter(x=>x.id!==id);save()}
+function renderAll(){
+ document.getElementById('teamCount').textContent=db.teams.length;document.getElementById('playerCount').textContent=db.players.length;document.getElementById('leagueCount').textContent=db.leagues.length;document.getElementById('matchCount').textContent=db.matches.length;
+ document.getElementById('playerTeam').innerHTML=opt(db.teams,'بدون تیم');document.getElementById('transferTeam').innerHTML=opt(db.teams,'انتخاب تیم مقصد');document.getElementById('homeTeam').innerHTML=opt(db.teams,'میزبان');document.getElementById('awayTeam').innerHTML=opt(db.teams,'مهمان');document.getElementById('matchLeague').innerHTML=opt(db.leagues,'بدون لیگ');document.getElementById('transferPlayer').innerHTML=opt(db.players.map(p=>({id:p.id,name:p.name+' — '+teamName(p.team)})),'انتخاب بازیکن');
+ document.getElementById('teamList').innerHTML=db.teams.length?db.teams.map(t=>`<div class="item"><div><b>🏟️ ${esc(t.name)}</b><small>${esc(t.country||'کشور ثبت نشده')} · ${db.players.filter(p=>p.team===t.id).length} بازیکن</small></div><button class="danger" onclick="del('teams','${t.id}')">حذف</button></div>`).join(''):'<div class="empty">هنوز تیمی نساختی.</div>';
+ document.getElementById('playerList').innerHTML=db.players.length?db.players.map(p=>`<div class="item"><div><b>${esc(p.nation)} ${esc(p.name)}</b><small>${esc(p.position)} · ${esc(teamName(p.team))} · ارزش: ${p.value.toLocaleString('en-US')}</small></div><button class="danger" onclick="del('players','${p.id}')">حذف</button></div>`).join(''):'<div class="empty">هنوز بازیکنی اضافه نکردی.</div>';
+ document.getElementById('leagueList').innerHTML=db.leagues.length?db.leagues.map(l=>`<div class="item"><div><b>🏆 ${esc(l.name)}</b><small>${esc(l.season||'فصل مشخص نشده')} · ${db.matches.filter(m=>m.league===l.id).length} مسابقه</small></div><button class="danger" onclick="del('leagues','${l.id}')">حذف</button></div>`).join(''):'<div class="empty">هنوز لیگی نساختی.</div>';
+ document.getElementById('matchList').innerHTML=db.matches.length?db.matches.map(m=>`<div class="item"><div><b>${esc(teamName(m.home))} ${m.hs!==''&&m.as!==''?esc(m.hs)+' - '+esc(m.as):'🆚'} ${esc(teamName(m.away))}</b><small>${esc(db.leagues.find(l=>l.id===m.league)?.name||'بازی دوستانه')} · ${esc(m.date||'بدون تاریخ')}</small></div><button class="danger" onclick="del('matches','${m.id}')">حذف</button></div>`).join(''):'<div class="empty">هنوز مسابقه‌ای ثبت نکردی.</div>';
+ document.getElementById('transferList').innerHTML=db.transfers.length?db.transfers.map(t=>`<div class="item"><div><b>🔄 ${esc(t.player)}</b><small>${esc(t.from)} ← ${esc(t.to)} · مبلغ: ${t.fee.toLocaleString('en-US')} · ${esc(t.date)}</small></div></div>`).join(''):'<div class="empty">هنوز انتقالی ثبت نشده.</div>';
+}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-football-world-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.teams||!x.players||!x.leagues||!x.matches||!x.transfers)throw 0;if(confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')){db=x;save();alert('بازیابی انجام شد.')}}catch(err){alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f);e.target.value=''}
+renderAll();
+</script>
+</body></html>
